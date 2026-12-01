@@ -1,0 +1,64 @@
+# The collector (ADOT, the AWS Distro for OpenTelemetry), one next to every ECS task (a sidecar).
+#
+# The app pushes OTLP over HTTP to localhost:4318 (OTEL_EXPORTER_OTLP_ENDPOINT); the app speaks only
+# OpenTelemetry, and only this file knows where things go:
+#   metrics -> CloudWatch (as EMF log lines, which CloudWatch turns into metrics)
+#   traces  -> X-Ray
+#
+# Credentials: none here. The collector runs inside the task and uses the task's IAM role (infra/main/iam.tf),
+# which may only write to CloudWatch Logs, CloudWatch metrics and X-Ray.
+# Image: public.ecr.aws/aws-observability/aws-otel-collector:v0.51.0 (29 Oct 2026). Terraform puts this file in
+# the AOT_CONFIG_CONTENT environment variable, so no file has to be mounted into Fargate.
+
+extensions:
+  health_check:                       # the container's health check asks this (port 13133)
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318        # the app's pushes (the task's containers share localhost)
+
+processors:
+  memory_limiter:                     # the sidecar gets a small share of the task: refuse data before it dies
+    check_interval: 1s
+    limit_mib: 100
+    spike_limit_mib: 25
+  resource_detection:                 # adds the task's ARN, cluster and region to traces (X-Ray shows them)
+    detectors: [env, ecs]
+    timeout: 2s
+    override: false
+  batch:
+    timeout: 10s
+
+exporters:
+  awsemf:
+    namespace: CrossExam              # CloudWatch > Metrics > CrossExam
+    log_group_name: /crossexam/metrics
+    log_stream_name: "{TaskId}"
+    log_retention: 7
+    # Each metric is kept with exactly the labels the code gives it (pool, queue, agent, outcome ...), and no
+    # extra roll-ups. Ids stay out of labels: CloudWatch bills every label combination.
+    dimension_rollup_option: NoDimensionRollup
+    resource_to_telemetry_conversion:
+      enabled: false                  # the task's id is NOT a label: one series per pool, not one per task
+  awsxray:
+    # Become X-Ray annotations (searchable), the rest metadata. Checked against this collector: the keys
+    # keep their dots (crossexam.po_number), and a task's span link arrives as the segment's `links`.
+    indexed_attributes: [crossexam.batch_id, crossexam.batch_item_id, crossexam.pack_id, crossexam.po_number]
+
+service:
+  extensions: [health_check]
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      # resource_detection here too: awsemf names its log stream from the task's id ({TaskId}). Without
+      # it every task wrote to one stream called "undefined". The task's id still becomes no metric dimension
+      # (resource_to_telemetry_conversion is off).
+      processors: [memory_limiter, resource_detection, batch]
+      exporters: [awsemf]
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource_detection, batch]
+      exporters: [awsxray]

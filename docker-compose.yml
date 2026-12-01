@@ -1,0 +1,32 @@
+# Only for the tests (.\run.ps1 test / ./run.sh test). The system itself runs on AWS (infra/main); nothing here
+# serves it. Two services:
+#
+#   db     PostgreSQL 16 with pgvector, the same major version as RDS; the tests make their own database
+#          (crossexam_test) on it and drop it on the next run.
+#   app    the image, with the repo mounted, to run pytest in. The model is the scripted fake, the queue is
+#          in memory, S3 / SQS / DynamoDB are faked by moto: no key and no AWS account needed.
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_USER: crossexam
+      POSTGRES_PASSWORD: crossexam        # a throwaway test database
+      POSTGRES_DB: crossexam
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crossexam -d crossexam"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    image: crossexam:dev
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://crossexam:crossexam@db:5432/crossexam
+      METRICS_EXPORTER: none
+      TRACES_EXPORTER: none
+    volumes:
+      - .:/app                            # test the code as it is now, without a rebuild
+    depends_on:
+      db: { condition: service_healthy }

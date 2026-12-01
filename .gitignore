@@ -1,0 +1,31 @@
+# Secrets: never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Anything the app produces at run time
+data/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# The web screen (step 4c): dependencies and the build are made, never committed
+web/node_modules/
+web/dist/
+
+# Terraform (step 8d): providers are downloaded, state lives in S3 (bootstrap: a local file). The lock
+# files (.terraform.lock.hcl) ARE committed: they pin the exact provider builds.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+# Your own values (allowed_cidr is your IP); each stack's variables.tf / main.tf documents every variable
+*.tfvars
+# The main stack's backend settings for a manual `terraform init` (infra/main/backend.hcl.example)
+backend.hcl
+# scripts/build-image.sh: its own Docker config, holding a 12-hour ECR token
+.docker-build/

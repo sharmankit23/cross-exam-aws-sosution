@@ -1,0 +1,40 @@
+# Reading the papers.
+pypdf==6.21.1       # PDFs: page count and text layer (BSD licence)
+pypdfium2==5.14.0   # render scanned PDF pages to images for the model (Apache/BSD licence)
+openpyxl==3.1.5     # Excel sheets
+pillow==10.4.0      # photos and scanned images
+
+# The model and the agents.
+pydantic==2.14.1            # the "forms" the agents fill
+langchain==1.4.6            # create_agent and its middleware
+langchain-core==1.6.12
+langchain-openai==1.7.2     # OpenRouter speaks the OpenAI API
+httpx==0.28.1               # HTTP client (the screen server's proxy; also used by the OpenAI SDK)
+langgraph-checkpoint-postgres==3.2.0   # an agent waiting for a person is saved in PostgreSQL (MIT)
+psycopg-pool==3.3.3                    # the checkpointer's connection pool (LGPL, used unmodified)
+
+# The database.
+sqlalchemy==2.1.9           # tables as Python classes, queries (MIT licence)
+psycopg[binary]==3.3.9      # the PostgreSQL driver (LGPL, used unmodified)
+pgvector==0.5.1             # pgvector's column type for SQLAlchemy (MIT): similar past cases
+alembic==1.20.1             # database migrations (MIT licence)
+
+# The API and settings.
+fastapi==0.165.0            # the web API (MIT licence)
+uvicorn==0.54.0             # the server that runs it (BSD licence)
+python-multipart==0.0.34    # file uploads (Apache licence)
+pydantic-settings==2.16.2   # settings from environment variables, typed and checked (MIT licence)
+
+# AWS: S3 (originals), SQS (the queue), DynamoDB (the rate limiter).
+boto3==1.43.127             # the AWS SDK (Apache licence); 9 Nov 2026
+awslambdaric==4.2.3         # Lambda's runtime interface client: runs a handler in our own image (Apache); 27 Oct 2026
+
+# Seeing inside: JSON logs, metrics and traces over OTLP to the ADOT collector.
+structlog==26.1.0                               # JSON log lines with bound ids (MIT / Apache)
+opentelemetry-api==1.45.2                       # the instruments the code records into (Apache licence)
+opentelemetry-sdk==1.45.2                       # what collects and exports them
+opentelemetry-exporter-otlp-proto-http==1.45.2  # OTLP over HTTP (no gRPC dependency)
+
+# Tests: the scripted fake model, and moto's fake S3, SQS and DynamoDB (no key, no account, no cost).
+pytest==9.2.0               # the test runner (MIT licence)
+moto[s3]==5.2.5             # (Apache licence); 27 Oct 2026. SQS and DynamoDB need no extra packages

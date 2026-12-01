@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 990" width="1480" height="990" font-family="Amazon Ember, Helvetica Neue, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#232F3E"/></marker></defs>
+<rect x="150" y="20" width="1110" height="950" fill="none" stroke="#232F3E" stroke-width="1.6"/>
+<rect x="150" y="20" width="34" height="34" fill="#232F3E"/>
+<text x="167" y="41" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">aws</text>
+<path d="M158 45 q9 4 18 0" stroke="#FF9900" stroke-width="2" fill="none"/>
+<text x="196" y="42" font-size="14" font-weight="600" text-anchor="start" fill="#232F3E">AWS Cloud · ap-south-1 (Mumbai)</text>
+<rect x="175" y="220" width="820" height="530" fill="none" stroke="#8C4FFF" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="207" y="738" font-size="14" font-weight="600" text-anchor="start" fill="#8C4FFF">Default VPC · private subnets for the Lambdas and AgentCore Runtime</text>
+<rect x="1015" y="220" width="225" height="530" fill="none" stroke="#01A88D" stroke-width="1.6"/>
+<text x="1047" y="738" font-size="14" font-weight="600" text-anchor="start" fill="#01A88D">Bedrock AgentCore</text>
+<g transform="translate(70,300)" fill="none" stroke="#232F3E" stroke-width="2.4"><circle cx="0" cy="-18" r="11"/><path d="M-20 14 A20 18 0 0 1 20 14"/></g>
+<g transform="translate(70,370)" fill="none" stroke="#232F3E" stroke-width="2.2"><rect x="-22" y="-16" width="44" height="30" rx="2"/><path d="M-30 20 H30"/></g>
+<text x="70" y="415" font-size="12" font-weight="600" text-anchor="middle" fill="#232F3E">AP team,</text>
+<text x="70" y="430" font-size="12" font-weight="600" text-anchor="middle" fill="#232F3E">finance manager</text>
+<text x="70" y="445" font-size="12" font-weight="600" text-anchor="middle" fill="#232F3E">(browser)</text>
+<g transform="translate(1365,300)"><path d="M-55 18 A20 20 0 0 1 -38 -12 A28 28 0 0 1 14 -22 A22 22 0 0 1 52 0 A18 18 0 0 1 48 30 H-48 A16 16 0 0 1 -55 18 Z" fill="#F2F3F3" stroke="#545B64" stroke-width="1.6"/></g>
+<text x="1365" y="305" font-size="13" font-weight="bold" text-anchor="middle" fill="#232F3E">OpenRouter</text>
+<text x="1365" y="350" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">Gemini models</text>
+<text x="1365" y="364" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">(outside AWS)</text>
+<g transform="translate(388,98)"><rect width="64" height="64" rx="6" fill="#7AA116"/><g fill="none" stroke="#fff" stroke-width="2.6"><ellipse cx="32" cy="20" rx="16" ry="5"/><path d="M16 20 L20 46 A12 4 0 0 0 44 46 L48 20"/></g></g>
+<text x="378" y="128" font-size="13" font-weight="600" text-anchor="end" fill="#232F3E">Amazon S3</text>
+<text x="378" y="145" font-size="11" font-weight="normal" text-anchor="end" fill="#545B64">the originals, by SHA-256</text>
+<g transform="translate(608,98)"><rect width="64" height="64" rx="6" fill="#E7157B"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="13" y="24" width="38" height="16" rx="2"/><path d="M23 24 V40 M32 24 V40 M41 24 V40"/><path d="M6 32 H12 M52 32 H58 M55 29 L58 32 L55 35"/></g></g>
+<text x="682" y="128" font-size="13" font-weight="600" text-anchor="start" fill="#232F3E">Amazon SQS</text>
+<text x="682" y="145" font-size="11" font-weight="normal" text-anchor="start" fill="#545B64">reader / agent × urgent, normal, bulk; DLQs</text>
+<g transform="translate(948,98)"><rect width="64" height="64" rx="6" fill="#C925D1"/><g fill="none" stroke="#fff" stroke-width="2.6"><ellipse cx="32" cy="18" rx="13" ry="4.5"/><path d="M19 18 V46 A13 4.5 0 0 0 45 46 V18 M19 27 A13 4.5 0 0 0 45 27 M19 37 A13 4.5 0 0 0 45 37"/><path d="M48 40 l6 -8 h-5 l4 -9" stroke-width="2"/></g></g>
+<text x="1022" y="128" font-size="13" font-weight="600" text-anchor="start" fill="#232F3E">DynamoDB</text>
+<text x="1022" y="145" font-size="11" font-weight="normal" text-anchor="start" fill="#545B64">one rate limit for every model call</text>
+<g transform="translate(238,278)"><rect width="64" height="64" rx="6" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="32" cy="32" r="9"/><path d="M12 32 H23 M41 32 H52 M46 26 L52 32 L46 38 M41 26 L49 18 M41 38 L49 46"/></g></g>
+<text x="270" y="360" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">Load balancer</text>
+<text x="270" y="376" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">open to one IP</text>
+<g transform="translate(388,278)"><rect width="64" height="64" rx="6" fill="#ED7100"/><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M32 14 L48 23 L48 41 L32 50 L16 41 L16 23 Z"/><path d="M16 23 L32 32 L48 23 M32 32 L32 50"/></g></g>
+<text x="420" y="360" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">ECS Fargate</text>
+<text x="420" y="376" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">screen + API + ADOT</text>
+<g transform="translate(608,278)"><rect width="64" height="64" rx="6" fill="#ED7100"/><text x="32" y="47" font-size="42" font-weight="bold" text-anchor="middle" fill="#fff" font-family="Georgia, serif">λ</text></g>
+<text x="640" y="360" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">Reader Lambda</text>
+<text x="640" y="376" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">mask, classify, extract</text>
+<g transform="translate(888,278)"><rect width="64" height="64" rx="6" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M12 24 H44 M38 18 L44 24 L38 30 M52 40 H20 M26 34 L20 40 L26 46"/></g></g>
+<text x="920" y="360" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">NAT instance</text>
+<g transform="translate(238,458)"><rect width="64" height="64" rx="6" fill="#ED7100"/><text x="32" y="47" font-size="42" font-weight="bold" text-anchor="middle" fill="#fff" font-family="Georgia, serif">λ</text></g>
+<text x="270" y="540" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">Sweeper, monitor</text>
+<text x="270" y="556" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">Lambdas</text>
+<g transform="translate(608,458)"><rect width="64" height="64" rx="6" fill="#ED7100"/><text x="32" y="47" font-size="42" font-weight="bold" text-anchor="middle" fill="#fff" font-family="Georgia, serif">λ</text></g>
+<text x="640" y="540" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">Agent Lambda</text>
+<text x="640" y="556" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">group, match (code),</text>
+<text x="640" y="570" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">auto-approve</text>
+<g transform="translate(788,458)"><rect width="64" height="64" rx="6" fill="#01A88D"/><g fill="none" stroke="#fff" stroke-width="2.6"><rect x="15" y="20" width="34" height="26" rx="5"/><circle cx="25" cy="32" r="3.2" fill="#fff"/><circle cx="39" cy="32" r="3.2" fill="#fff"/><path d="M32 20 V13 M27 40 H37"/><circle cx="32" cy="11" r="2.4" fill="#fff"/></g></g>
+<text x="820" y="540" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">AgentCore Runtime</text>
+<text x="820" y="556" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">supervisor, reconciler,</text>
+<text x="820" y="570" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">exception, resolver</text>
+<g transform="translate(608,618)"><rect width="64" height="64" rx="6" fill="#C925D1"/><g fill="none" stroke="#fff" stroke-width="2.6"><ellipse cx="32" cy="19" rx="14" ry="5"/><path d="M18 19 V45 A14 5 0 0 0 46 45 V19 M18 32 A14 5 0 0 0 46 32"/></g></g>
+<text x="640" y="700" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">RDS PostgreSQL</text>
+<text x="640" y="716" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">+ pgvector</text>
+<g transform="translate(788,618)"><rect width="64" height="64" rx="6" fill="#ED7100"/><text x="32" y="47" font-size="42" font-weight="bold" text-anchor="middle" fill="#fff" font-family="Georgia, serif">λ</text></g>
+<text x="820" y="700" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">Tools Lambda</text>
+<text x="820" y="716" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">checks every call</text>
+<g transform="translate(1095,278)"><rect width="64" height="64" rx="6" fill="#01A88D"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="12" y="18" width="40" height="28" rx="3"/><circle cx="24" cy="30" r="5"/><path d="M17 42 A7 6 0 0 1 31 42 M36 27 H46 M36 33 H46 M36 39 H43"/></g></g>
+<text x="1127" y="360" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">AgentCore Identity</text>
+<text x="1127" y="376" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">the model key</text>
+<g transform="translate(1095,458)"><rect width="64" height="64" rx="6" fill="#01A88D"/><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M16 50 V26 A16 16 0 0 1 48 26 V50"/><path d="M24 50 V30 A8 8 0 0 1 40 30 V50"/><path d="M8 38 H20 M16 34 L20 38 L16 42"/></g></g>
+<text x="1127" y="540" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">AgentCore Gateway</text>
+<text x="1127" y="556" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">MCP, IAM sign-in</text>
+<g transform="translate(238,813)"><rect width="64" height="64" rx="6" fill="#E7157B"/><g fill="none" stroke="#fff" stroke-width="2.4"><circle cx="32" cy="32" r="7"/><circle cx="14" cy="18" r="4"/><circle cx="50" cy="18" r="4"/><circle cx="14" cy="46" r="4"/><circle cx="50" cy="46" r="4"/><path d="M17 21 L27 28 M47 21 L37 28 M17 43 L27 36 M47 43 L37 36"/></g></g>
+<text x="270" y="895" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">EventBridge</text>
+<text x="270" y="911" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">every minute</text>
+<g transform="translate(398,813)"><rect width="64" height="64" rx="6" fill="#E7157B"/><g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="24" cy="32" r="9"/><path d="M33 32 H52 M46 32 V39 M51 32 V37"/></g></g>
+<text x="430" y="895" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">SSM Parameter Store</text>
+<text x="430" y="911" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">secrets</text>
+<g transform="translate(568,813)"><rect width="64" height="64" rx="6" fill="#ED7100"/><g fill="none" stroke="#fff" stroke-width="2.4"><path d="M32 12 L50 22 L50 42 L32 52 L14 42 L14 22 Z"/><path d="M22 27 H42 M22 33 H42 M22 39 H42"/></g></g>
+<text x="600" y="895" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">Amazon ECR</text>
+<text x="600" y="911" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">one ARM64 image</text>
+<g transform="translate(748,813)"><rect width="64" height="64" rx="6" fill="#E7157B"/><g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="28" cy="28" r="13"/><path d="M37 37 L50 50"/><path d="M19 30 H23 L26 22 L30 34 L33 28 H37" stroke-width="2"/></g></g>
+<text x="780" y="895" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">CloudWatch</text>
+<text x="780" y="911" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">logs, metrics, X-Ray,</text>
+<text x="780" y="925" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">dashboard, alarms</text>
+<g transform="translate(928,813)"><rect width="64" height="64" rx="6" fill="#E7157B"/><g fill="none" stroke="#fff" stroke-width="2.4"><circle cx="20" cy="32" r="6"/><path d="M28 24 A12 12 0 0 1 28 40 M34 18 A20 20 0 0 1 34 46 M40 12 A28 28 0 0 1 40 52"/></g></g>
+<text x="960" y="895" font-size="13" font-weight="600" text-anchor="middle" fill="#232F3E">Amazon SNS</text>
+<text x="960" y="911" font-size="11" font-weight="normal" text-anchor="middle" fill="#545B64">alarm e-mails</text>
+<path d="M108 310 L236 310" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="172" cy="310" r="13" fill="#232F3E"/>
+<text x="172" y="315" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
+<path d="M302 310 L386 310" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M420 276 L420 164" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M452 296 L520 296 L520 130 L604 130" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="520" cy="200" r="13" fill="#232F3E"/>
+<text x="520" y="205" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
+<path d="M640 164 L640 276" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="640" cy="225" r="13" fill="#232F3E"/>
+<text x="640" y="230" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
+<path d="M674 310 L886 310" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M920 276 L920 195 L1365 195 L1365 274" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="1200" cy="195" r="13" fill="#232F3E"/>
+<text x="1200" y="200" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<path d="M640 400 L640 456" fill="none" stroke="#232F3E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<circle cx="640" cy="428" r="13" fill="#232F3E"/>
+<text x="640" y="433" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+<path d="M674 490 L786 490" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="730" cy="490" r="13" fill="#232F3E"/>
+<text x="730" y="495" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
+<path d="M854 478 L1093 478" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="1050" cy="478" r="13" fill="#232F3E"/>
+<text x="1050" y="483" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
+<path d="M1093 502 L905 502 L905 650 L854 650" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M786 650 L674 650" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M640 580 L640 616" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1093 326 L1005 326 L1005 425 L850 425 L850 456" fill="none" stroke="#232F3E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M795 456 L795 400 L980 400 L980 322 L954 322" fill="none" stroke="#232F3E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M420 400 L420 650 L606 650" fill="none" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="420" cy="560" r="13" fill="#232F3E"/>
+<text x="420" y="565" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">8</text>
+<path d="M232 845 L195 845 L195 490 L236 490" fill="none" stroke="#232F3E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<circle cx="195" cy="640" r="13" fill="#232F3E"/>
+<text x="195" y="645" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">9</text>
+<path d="M814 845 L926 845" fill="none" stroke="#232F3E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+</svg>

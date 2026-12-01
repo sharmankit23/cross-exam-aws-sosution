@@ -1,0 +1,188 @@
+[
+  {
+    "name": "draft_supplier_email",
+    "description": "Draft an email to this shipment's supplier. It waits for a person to approve or edit it; then it goes to the outbox. The recipient is taken from master data.",
+    "properties": [
+      {
+        "name": "subject",
+        "type": "string",
+        "description": "",
+        "required": true
+      },
+      {
+        "name": "body",
+        "type": "string",
+        "description": "",
+        "required": true
+      },
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      },
+      {
+        "name": "resolution_id",
+        "type": "integer",
+        "description": "The resolution this run belongs to. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "duplicate_search",
+    "description": "Every invoice anywhere in the system whose number matches this one (ignoring spaces, dashes and letter case), with its shipment and whether that shipment was already decided.",
+    "properties": [
+      {
+        "name": "invoice_number",
+        "type": "string",
+        "description": "",
+        "required": true
+      },
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "find_related_docs",
+    "description": "Papers OUTSIDE this shipment that name the same PO, invoice number or e-way bill as a paper inside it: papers that may belong here but were grouped elsewhere.",
+    "properties": [
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "match_engine",
+    "description": "Run the match engine (plain code) on this shipment now: issue codes, billed, payable, debit note. The only source of money amounts. Never compute amounts yourself.",
+    "properties": [
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "pack_overview",
+    "description": "The shipment under investigation: supplier, PO, the issues the match engine found, the money (billed, payable, debit note) and every paper with its key fields. Start here.",
+    "properties": [
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "paper",
+    "description": "Everything read from one paper of THIS shipment (its full form, lines included), and its checks.",
+    "properties": [
+      {
+        "name": "paper_id",
+        "type": "integer",
+        "description": "",
+        "required": true
+      },
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "po_grn_lookup",
+    "description": "This shipment's purchase order (lines, prices) and the goods receipts (GRN) the warehouse made for it.",
+    "properties": [
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "propose_fix",
+    "description": "Propose the decision on this shipment to a person. It waits for their approval; you are told what they decided. Amounts are always the match engine's: do not put other amounts in the note.",
+    "properties": [
+      {
+        "name": "action",
+        "type": "string",
+        "description": "One of: pay_adjusted, pay_as_billed, reject_invoice, wait_for_document, ask_supplier.",
+        "required": true
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "description": "",
+        "required": true
+      },
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      },
+      {
+        "name": "resolution_id",
+        "type": "integer",
+        "description": "The resolution this run belongs to. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "similar_cases",
+    "description": "The 3 past cases (any supplier) most similar to a description of this problem, by meaning (pgvector). Describe the problem in a sentence or two, e.g. 'billed 500 cartons, received 475'.",
+    "properties": [
+      {
+        "name": "description",
+        "type": "string",
+        "description": "",
+        "required": true
+      },
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "supplier_history",
+    "description": "How earlier problems with THIS supplier were settled, and this supplier's shipments people decided.",
+    "properties": [
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "tolerance_rules",
+    "description": "The rules the match engine applies to this shipment: price tolerance, rounding, shelf life.",
+    "properties": [
+      {
+        "name": "pack_id",
+        "type": "integer",
+        "description": "The shipment this run is about. Set by code, never by the model.",
+        "required": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+# The bootstrap stack's own values. Copy to terraform.tfvars (git-ignored); Terraform loads it by itself.
+
+# Who gets the budget and alarm emails. AWS sends a confirmation mail first: click it.
+alert_email = "you@example.com"
+
+# The monthly budget in US$: emails at 50 % and 100 % of it, and when the forecast passes 100 %.
+# budget_usd = 20

@@ -1,0 +1,13 @@
+# Where the main stack keeps its state: the bucket infra/bootstrap made. Copy to backend.hcl (git-ignored),
+# put your account id in, then:
+#
+#   terraform init -backend-config=backend.hcl
+#
+# The account id is in the bucket's name because S3 bucket names are global; `terraform output state_bucket`
+# in infra/bootstrap prints the exact name.
+
+bucket       = "crossexam-tfstate-<ACCOUNT_ID>"
+key          = "main.tfstate"
+region       = "ap-south-1"
+use_lockfile = true # a lock file next to the state, so two applies at once cannot both write it
+encrypt      = true

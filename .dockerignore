@@ -1,0 +1,32 @@
+# What never goes into the image. The image needs only the app (app/, alembic.ini, requirements.txt),
+# the screen (web/, built in its own stage) and the demo data (the fake model reads it). The test container
+# mounts the repo instead (docker-compose.yml), so the tests need nothing from here either.
+
+# Secrets and anything that could hold them
+.env
+**/.env
+.docker-build/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/backend.hcl
+
+# Infrastructure and tooling: not part of the running app (infra/bootstrap/.terraform alone is ~800 MB of
+# provider binaries)
+infra/
+scripts/
+cross-exam-design/
+tests/
+**/.terraform/
+run.ps1
+run.sh
+docker-compose.yml
+
+# Made on this machine
+.git
+.venv
+**/__pycache__
+.pytest_cache
+data/
+web/node_modules
+web/dist

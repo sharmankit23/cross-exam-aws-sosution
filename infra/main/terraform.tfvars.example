@@ -1,0 +1,13 @@
+# The main stack's own values. Copy to terraform.tfvars (git-ignored); Terraform loads it by itself.
+# Every other variable has a default: variables.tf.
+
+# The only address that may open the screen: yours, as x.x.x.x/32 (https://checkip.amazonaws.com).
+allowed_cidr = "203.0.113.10/32"
+
+# fake: the scripted model (no key, US$0 for the model); openrouter: the real one. With openrouter, the key
+# must already be in SSM Parameter Store under /crossexam/openrouter-api-key (README, "Deploying by hand").
+llm_provider = "fake"
+
+# image_tag: leave it out, and `apply` builds and pushes the image itself (Docker Desktop must be running).
+# Set it only to run an image that is already in ECR, without building.
+# image_tag = "0123456789ab"
